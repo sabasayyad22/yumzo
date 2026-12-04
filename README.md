@@ -1,3 +1,5 @@
+Live Website: https://yumzo-dusky.vercel.app
+
 # Yumzo — Good food. Great mood.
 
 A complete, working food ordering & delivery platform that works worldwide — 15 countries and ~9,000 restaurant listings from the bundled Zomato dataset, each shown in its own currency: customer app, restaurant dashboard, rider app and admin console, with authentication, orders, live tracking and payments. The customer experience uses an warm cream / coral / olive visual system, a cinematic looping food-photo hero, cuisine-matched restaurant photography, and an animated printable receipt after verified online payment.
