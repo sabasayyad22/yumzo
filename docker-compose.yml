@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: yumzo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-yumzo}
+      POSTGRES_DB: yumzo
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yumzo"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file: .env
+    volumes:
+      - ./data:/data:ro
+    environment:
+      ZOMATO_CSV: /data/zomato.csv
+      DATABASE_URL: postgresql+psycopg2://yumzo:${DB_PASSWORD:-yumzo}@db:5432/yumzo
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  dbdata:
